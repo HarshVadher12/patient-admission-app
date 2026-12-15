@@ -2,8 +2,8 @@
 
 A web app for hospital staff to manage admitted patients: add, view, search, filter, edit, discharge and delete patient records.
 
-**Live app:** https://YOUR-APP.vercel.app  
-**Live API:** https://YOUR-API.onrender.com (interactive API docs at `/docs`)
+**Live app:** https://patient-admissions.onrender.com
+**Live API:** https://patient-admission-api-6uk5.onrender.com (interactive API docs at `/docs`)
 
 > The backend runs on Render's free plan, which sleeps when idle. The first request after a while can take up to a minute; the app shows a "waking up the server" message while it waits.
 
@@ -15,8 +15,8 @@ A web app for hospital staff to manage admitted patients: add, view, search, fil
 |---|---|
 | Frontend | React 18 (Vite), plain CSS (responsive, no UI library), Public Sans font (self-hosted) |
 | Backend | Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2 |
-| Database | PostgreSQL (Neon) in production · SQLite locally — data persists across server restarts in both |
-| Hosting | Vercel (frontend) · Render (backend) |
+| Database | PostgreSQL (Render) in production, SQLite locally; data persists across server restarts in both |
+| Hosting | Render: Static Site (frontend) and Web Service (backend) |
 | Tests | pytest (API + validation) |
 
 ## Features
@@ -139,9 +139,13 @@ python -m pytest
 
 ## Deployment
 
-1. **Database (Neon):** create a free project at neon.tech and copy its PostgreSQL connection string.
-2. **Backend (Render):** New → Web Service → connect this repo, set *Root Directory* to `backend`, build command `pip install -r requirements.txt`, start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Add environment variables `DATABASE_URL` (the Neon string), `PYTHON_VERSION=3.12.8` and `ALLOWED_ORIGINS` (the Vercel URL, once known).
-3. **Frontend (Vercel):** New Project → import this repo, set *Root Directory* to `frontend` (Vite is detected automatically), add environment variable `VITE_API_URL` = the Render URL, and deploy.
+Everything is hosted on Render (free plan):
+
+**Database:** Render PostgreSQL (free). Its *Internal Database URL* is set as `DATABASE_URL` on the backend.
+
+**Backend (Web Service):** Root Directory `backend`, build command `pip install -r requirements.txt`, start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Environment variables: `DATABASE_URL`, `PYTHON_VERSION=3.12.8`, `APP_TIMEZONE=Asia/Kolkata`.
+
+**Frontend (Static Site):** Root Directory `frontend`, build command `npm install && npm run build`, publish directory `dist`. Environment variable `VITE_API_URL` = the backend URL.
 
 No passwords or keys are committed; all secrets are set as environment variables on the host.
 
